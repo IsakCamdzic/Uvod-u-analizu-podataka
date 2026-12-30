@@ -39,5 +39,3 @@ df_nc["day_of_week"] = df_nc["datetime"].dt.day_of_week  # 0 = Ponedjeljak, 6 = 
 # Ogranicavanje na period od 2000. do 2013. godine (ukljucujuci obje godine)
 df_nc_radni = df_nc[(df_nc["year"] >= 2000) & (df_nc["year"] <= 2013)].copy()
 print("6. Konacan broj redova za period 2000-2013:", len(df_nc_radni))
-
-
