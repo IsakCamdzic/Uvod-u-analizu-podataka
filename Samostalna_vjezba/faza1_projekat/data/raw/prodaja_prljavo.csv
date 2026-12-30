@@ -1,0 +1,11 @@
+﻿narudzba_id,datum,grad,kategorija,iznos,napomena
+ORD-001,01-05-26,  Tuzla ,Elektronika,"1.250,50 KM",Kupac #101 - hitno
+ORD-002,01-06-26,sarajevo,Odjeca,"85,00 KM",Kupac #102
+ORD-003,01-07-26,"Tuzla, Centar",Elektronika,"320,00 KM",Kupac #101 - ponovna
+ORD-004,2026/01/08,MOSTAR,Hrana,"45,50 KM",Kupac #103
+ORD-005,01-08-26,Sarajevo,Elektronika,N/A,Kupac #104 - otkazano
+ORD-002,01-06-26,sarajevo,Odjeca,"85,00 KM",Kupac #102
+ORD-006,01-10-26,  tuzla ,Odjeca,"150,00 KM",Kupac #105
+ORD-007,nepoznat,Mostar,Hrana,"60,00 KM",Kupac #106
+ORD-008,01-12-26,SARAJEVO,Elektronika,"990,25 KM",Kupac #102
+ORD-009,01-14-26,Mostar,Elektronika,"-40,00 KM",Kupac #107 - povrat

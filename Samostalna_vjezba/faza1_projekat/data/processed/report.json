@@ -1,0 +1,31 @@
+{
+  "broj_validnih_redova": 6,
+  "ukupan_validan_prihod": 2841.25,
+  "broj_jedinstvenih_kupaca": 4,
+  "jedinstveni_kupci": [
+    "101",
+    "102",
+    "103",
+    "105"
+  ],
+  "po_gradu": [
+    {
+      "grad": "Tuzla",
+      "ukupan_promet": 1720.5,
+      "broj_narudzbi": 3,
+      "prosjek": 573.5
+    },
+    {
+      "grad": "Sarajevo",
+      "ukupan_promet": 1075.25,
+      "broj_narudzbi": 2,
+      "prosjek": 537.63
+    },
+    {
+      "grad": "Mostar",
+      "ukupan_promet": 45.5,
+      "broj_narudzbi": 1,
+      "prosjek": 45.5
+    }
+  ]
+}

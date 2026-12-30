@@ -1,0 +1,7 @@
+{
+    "status": "ok", 
+    "podaci": [
+        {"id": 1, "kupac": {"ime": "Amir", "grad": "Tuzla"}, "iznos": 120.5}, 
+        {"id": 2, "kupac": {"ime": "Emina", "grad": "Sarajevo"}, "iznos": 89.0}
+        ]
+}

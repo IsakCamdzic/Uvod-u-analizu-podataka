@@ -1,0 +1,22 @@
+[
+  {
+    "narudzba_id": "ORD-002",
+    "datum": "01-06-26",
+    "poruka": "Duplikat ORD-002"
+  },
+  {
+    "narudzba_id": "ORD-005",
+    "datum": "01-08-26",
+    "poruka": "Neispravan iznos ili negativan"
+  },
+  {
+    "narudzba_id": "ORD-007",
+    "datum": "nepoznat",
+    "poruka": "Neispravan format ili datum"
+  },
+  {
+    "narudzba_id": "ORD-009",
+    "datum": "01-14-26",
+    "poruka": "Neispravan iznos ili negativan"
+  }
+]

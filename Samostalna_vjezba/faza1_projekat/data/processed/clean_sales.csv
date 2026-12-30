@@ -1,0 +1,7 @@
+narudzba_id,datum,grad,kategorija,iznos,kupac_id
+ORD-001,2026-05-01,Tuzla,Elektronika,1250.5,101
+ORD-002,2026-06-01,Sarajevo,Odjeca,85.0,102
+ORD-003,2026-07-01,Tuzla,Elektronika,320.0,101
+ORD-004,2026-01-08,Mostar,Hrana,45.5,103
+ORD-006,2026-10-01,Tuzla,Odjeca,150.0,105
+ORD-008,2026-12-01,Sarajevo,Elektronika,990.25,102
