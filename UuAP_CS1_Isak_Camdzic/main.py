@@ -96,3 +96,72 @@ plt.tight_layout()
 plt.savefig("grafik_2_prijave_po_godisnjim_dobima.png", dpi=150)
 plt.close()
 
+
+# HIPOTEZA 2 (Fokus - Sezonalnost po danima u sedmici):
+# "Vikendom (subota i nedjelja) u Sjevernoj Karolini u prosjeku ima vise prijava
+# vidjenja NLO-a po danu nego radnim danima (od ponedjeljka do petka)."
+print("\n--- HIPOTEZA 2: Prijave po danima u sedmici ---")
+
+prijave_po_danima = df_nc_radni["day_of_week"].value_counts().sort_index()
+nazivi_dana = ["Pon", "Uto", "Sri", "Cet", "Pet", "Sub", "Ned"]
+
+for d, broj in prijave_po_danima.items():
+    print(f"  {nazivi_dana[d]}: {broj}")
+
+radni_dani_vrijednosti = prijave_po_danima.loc[0:4].values
+vikend_vrijednosti = prijave_po_danima.loc[5:6].values
+
+prosjek_radni_dan = np.mean(radni_dani_vrijednosti)
+prosjek_vikend_dan = np.mean(vikend_vrijednosti)
+prosjek_svi_dani = np.mean(prijave_po_danima.values)
+
+print(f"Prosjecan broj prijava po radnom danu (Pon-Pet): {prosjek_radni_dan:.2f}")
+print(f"Prosjecan broj prijava po danu vikenda (Sub-Ned): {prosjek_vikend_dan:.2f}")
+
+# Grafik 3: Broj prijava po danima u sedmici
+boje_dana = ["steelblue"] * 5 + ["darkorange"] * 2
+
+plt.figure(figsize=(8, 5))
+plt.bar(nazivi_dana, prijave_po_danima.values, color=boje_dana, edgecolor="black")
+plt.axhline(prosjek_svi_dani, color="crimson", linestyle="--", label=f"Dnevni prosjek ({prosjek_svi_dani:.1f})")
+plt.ylim(0, 270)
+plt.title("Broj prijava vidjenja NLO-a po danima u sedmici u Sjevernoj Karolini (2000-2013)")
+plt.xlabel("Dan u sedmici (plavo = radni dani, narandzasto = vikend)")
+plt.ylabel("Broj prijava")
+plt.legend()
+plt.tight_layout()
+plt.savefig("grafik_3_prijave_po_danima.png", dpi=150)
+plt.close()
+
+
+# HIPOTEZA 3 (Raspodjela po gradovima u Sjevernoj Karolini):
+# "Vise od petine (preko 20%) svih prijava vidjenja NLO-a u Sjevernoj Karolini
+# dolazi iz samo pet gradova s najvise prijava, na celu sa gradom Charlotte."
+print("\n--- HIPOTEZA 3: Koncentracija prijava po gradovima ---")
+
+ukupno_gradova = df_nc_radni["city"].nunique()
+top_10_gradova = df_nc_radni["city"].value_counts().head(10)
+top_5_suma = top_10_gradova.head(5).sum()
+udio_top_5 = (top_5_suma / len(df_nc_radni)) * 100
+
+print("Ukupan broj razlicitih gradova sa prijavama:", ukupno_gradova)
+print("Top 10 gradova po broju prijava:")
+for grad, broj in top_10_gradova.items():
+    print(f"  {grad.title()}: {broj}")
+print(f"Prvih 5 gradova ukupno ima {top_5_suma} prijava, odnosno {udio_top_5:.2f}% svih prijava.")
+
+# Grafik 4: Top 10 gradova s najvise prijava u Sjevernoj Karolini
+imena_top_10 = [grad.title() for grad in top_10_gradova.index]
+
+plt.figure(figsize=(9, 5))
+plt.bar(imena_top_10, top_10_gradova.values, color="teal", edgecolor="black")
+plt.title("Deset gradova s najvise prijava NLO-a u Sjevernoj Karolini (2000-2013)")
+plt.xlabel("Grad")
+plt.ylabel("Broj prijava")
+plt.xticks(rotation=30, ha="right")
+plt.tight_layout()
+plt.savefig("grafik_4_top_10_gradova.png", dpi=150)
+plt.close()
+
+print("\nAnaliza je uspjesno zavrsena i sva 4 grafika su sacuvana kao PNG slike.")
+
